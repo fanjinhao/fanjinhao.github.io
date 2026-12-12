@@ -11,14 +11,12 @@ button { font: inherit; cursor: pointer }
 a:focus-visible,button:focus-visible,canvas:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px }
 .shell { width: min(1280px, 90%); margin: auto }
 header { border-bottom: 1px solid var(--rule) }
-.bar,nav,.brand,.frame-label,figcaption,.controls,footer .shell,.eyebrow { display: flex; align-items: center }
+.bar,.brand,.frame-label,figcaption,.controls,footer .shell,.eyebrow { display: flex; align-items: center }
 .bar { justify-content: space-between; min-height: 72px }
 .brand { font: 700 1.2rem var(--mono); letter-spacing: -.06em }
 .brand span { color: var(--accent) }
 .brand b { display: grid; place-items: center; width: 32px; height: 32px; margin-right: 12px; font-size: 1rem; border-radius: 5px; background: var(--accent); color: #10190b }
-nav { gap: 28px }
-nav a:hover,footer a:hover { color: var(--accent) }
-.github { padding: 6px 14px; border: 1px solid #516056; border-radius: 5px; font: .9rem/1.6 var(--mono) }
+footer a:hover { color: var(--accent) }
 main { display: grid }
 .stage { display: grid; align-items: center; position: relative; isolation: isolate; overflow: hidden; border-bottom: 1px solid var(--rule); background: radial-gradient(ellipse at 72% 50%, #182b22 0%, #101a16 36%, #0b100f 74%); }
 .stage::before { content: ""; position: absolute; inset: 0; z-index: -1; background-image: linear-gradient(#89bb8f12 1px, transparent 1px),linear-gradient(90deg,#89bb8f12 1px,transparent 1px); background-size: 64px 64px; mask-image: linear-gradient(90deg,transparent,#000 60%); pointer-events: none }
