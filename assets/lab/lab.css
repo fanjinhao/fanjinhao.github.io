@@ -4,14 +4,14 @@
   --mono: "SFMono-Regular", Menlo, Consolas, monospace;
 }
 * { box-sizing: border-box }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 1rem/1.5 Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif }
+body { min-height: 100svh; display: grid; grid-template-rows: auto 1fr auto; margin: 0; background: var(--bg); color: var(--ink); font: 1rem/1.5 Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif }
 a { color: inherit; text-decoration: none }
 button { font: inherit; cursor: pointer }
 [hidden] { display: none !important }
 a:focus-visible,button:focus-visible,canvas:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px }
 .shell { width: min(1280px, 90%); margin: auto }
 header { border-bottom: 1px solid var(--rule) }
-.bar,nav,.brand,.frame-label,figcaption,.controls,.section-head,footer .shell,.eyebrow { display: flex; align-items: center }
+.bar,nav,.brand,.frame-label,figcaption,.controls,footer .shell,.eyebrow { display: flex; align-items: center }
 .bar { justify-content: space-between; min-height: 72px }
 .brand { font: 700 1.2rem var(--mono); letter-spacing: -.06em }
 .brand span { color: var(--accent) }
@@ -19,7 +19,8 @@ header { border-bottom: 1px solid var(--rule) }
 nav { gap: 28px }
 nav a:hover,footer a:hover { color: var(--accent) }
 .github { padding: 6px 14px; border: 1px solid #516056; border-radius: 5px; font: .9rem/1.6 var(--mono) }
-.stage { position: relative; isolation: isolate; overflow: hidden; border-bottom: 1px solid var(--rule); background: radial-gradient(ellipse at 72% 50%, #182b22 0%, #101a16 36%, #0b100f 74%); }
+main { display: grid }
+.stage { display: grid; align-items: center; position: relative; isolation: isolate; overflow: hidden; border-bottom: 1px solid var(--rule); background: radial-gradient(ellipse at 72% 50%, #182b22 0%, #101a16 36%, #0b100f 74%); }
 .stage::before { content: ""; position: absolute; inset: 0; z-index: -1; background-image: linear-gradient(#89bb8f12 1px, transparent 1px),linear-gradient(90deg,#89bb8f12 1px,transparent 1px); background-size: 64px 64px; mask-image: linear-gradient(90deg,transparent,#000 60%); pointer-events: none }
 .stage-inner { display: grid; grid-template-columns: .74fr 1.26fr; align-items: center; gap: 3%; min-height: min(750px, 78vh); padding-block: clamp(32px,4.5vw,74px) }
 .eyebrow { margin: 0 0 21px; gap: 12px; color: var(--accent); font: .86rem var(--mono); letter-spacing: .14em }
@@ -27,8 +28,6 @@ nav a:hover,footer a:hover { color: var(--accent) }
 h1 { margin: 0; font: 710 clamp(3.6rem,7.3vw,7.6rem)/.86 Inter,-apple-system,BlinkMacSystemFont,Arial,sans-serif; letter-spacing: -.058em }
 h1 span { display: inline-block; color: var(--accent); animation: cursor 2s steps(1,end) infinite }
 .bio { color: #c0cbc5; margin: 27px 0; font-size: clamp(1rem,1.4vw,1.18rem) }
-.explore { display: inline-block; padding: 10px 21px; border: 1px solid #c4ff93; background: var(--accent); color: #12200e; border-radius: 4px; font-weight: 650 }
-.explore:hover { background: #d0ffa8 }
 .scope { margin: 0; min-width: 0; padding: 0 2%; position: relative; }
 .frame-label,figcaption { justify-content: space-between; gap: 12px; border-color: #536652; border-style: solid; border-width: 1px 0 0; padding-block: 12px; }
 .frame-label { font: .78rem var(--mono); letter-spacing: .14em; color: #a2beaa }
@@ -40,22 +39,12 @@ h1 span { display: inline-block; color: var(--accent); animation: cursor 2s step
 #scene { display: block; width: 100%; aspect-ratio: 820 / 570; height: auto; touch-action: pan-y; cursor: grab; }
 #scene:active { cursor: grabbing }
 figcaption { border-width: 1px 0 0; min-height: 58px; }
-figcaption small,.section-head span,.repos small,footer,.frame-label { font-family: var(--mono) }
+figcaption small,footer,.frame-label { font-family: var(--mono) }
 figcaption small { color: #a4bba5; margin-right: 10px; font-size: .76rem; letter-spacing: .1em }
 figcaption strong { font-size: .98rem; font-weight: 550 }
 .controls { gap: 8px }
 .controls button { border: 1px solid #4a5e50; color: #d5e2d7; background: #17241d; padding: 5px 10px; border-radius: 4px; font-size: .85rem }
 .controls button:hover { border-color: var(--accent); color: var(--accent) }
-.projects { padding-block: 38px 52px; scroll-margin-top: 24px }
-.section-head { gap: 16px; margin: 0 0 16px }
-h2 { margin: 0; font-size: 1.65rem; letter-spacing: -.04em }
-.section-head span { font-size: .76rem; letter-spacing: .15em; color: var(--dim) }
-.repos { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px }
-.repos a { display: block; padding: 18px 20px; background: #101612; border: 1px solid var(--rule); border-radius: 5px }
-.repos a:hover { border-color: #8aae76; background: #182119 }
-.repos small { color: var(--accent); font-size: .78rem }
-.repos h3 { margin: 4px 0; font: 600 clamp(1.15rem,1.6vw,1.6rem) var(--mono); letter-spacing: -.05em; overflow-wrap: anywhere }
-.repos p { margin: 9px 0 0; color: var(--dim) }
 footer { color: var(--dim); font-size: .86rem; border-top: 1px solid var(--rule) }
 footer .shell { gap: 24px; padding-block: 18px }
 footer span { margin-right: auto }
@@ -69,7 +58,6 @@ body.paused h1 span { animation-play-state: paused }
  .bio { margin: 18px 0 }
  .scope { padding: 0 }
  .eyebrow { margin-bottom: 16px }
- .repos { grid-template-columns: 1fr }
  .bar { min-height: 59px }
  #scene { max-height: 390px }
 }
