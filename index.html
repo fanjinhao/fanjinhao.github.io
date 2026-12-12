@@ -2,36 +2,48 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0a0d0e">
-  <meta name="description" content="StarryX 几何实验室。拖动旋转三维线框，在三叶结、环面和八字结之间切换。">
-  <title>StarryX · 几何实验室</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10101b">
+  <meta name="description" content="《星野与过客》，一部 StarryX 的无声科幻短片。即使错过了落日余晖，记得抬头，还有漫天星辰。">
+  <title>星野与过客 · StarryX</title>
   <link rel="canonical" href="https://starryx.cn/">
-  <link rel="icon" href="/favicon.ico">
-  <link rel="stylesheet" href="/assets/lab/lab.css">
-  <script src="/assets/lab/scene.js" defer></script>
+  <link rel="preload" as="image" href="/assets/film/station.webp">
+  <link rel="stylesheet" href="/assets/film/cinema.css">
+  <script defer src="/assets/film/animation.js"></script>
+  <script defer src="/assets/film/cinema.js"></script>
 </head>
 <body>
-<header><div class="shell bar">
-  <a class="brand" href="/" aria-label="StarryX 首页"><b aria-hidden="true">&gt;_</b> Starry<span>X</span></a>
+<header class="mast"><div class="shell bar">
+  <a class="brand" href="/" aria-label="StarryX 首页"><b class="mark" aria-hidden="true">✧</b>StarryX</a>
+  <span class="format"><i></i>无声短片 <b>/</b> 00:48</span>
 </div></header>
 <main>
-<section class="stage"><div class="shell stage-inner">
-  <div class="identity"><p class="eyebrow"><i></i> CREATIVE CODING</p>
-    <h1 lang="en">StarryX<span aria-hidden="true">_</span></h1>
-    <p class="bio">写移动应用，也折腾算法和 Web。</p>
+<section class="screen" aria-labelledby="title">
+  <div class="poster"></div>
+  <canvas id="film" role="img" aria-label="末班渡船载着一位普通乘客穿过河谷。日落后，他从返程票上抬起眼睛。沿途的三盏灯，在星海里连成了回家的路。"></canvas>
+  <div class="shade"></div>
+  <span class="touch-hint" hidden>轻点画面，点亮一颗星</span>
+  <div class="shell titles" id="opening">
+    <p class="film-name" lang="en">THE STARFIELD &amp; THE WAYFARER</p>
+    <h1 id="title">星野<span>与</span>过客</h1>
   </div>
-  <figure class="scope">
-    <div class="frame-label"><span>GEOMETRY LAB</span><span>拖动旋转</span></div>
-    <div class="viewport">
-      <canvas tabindex="0" title="拖动或使用方向键旋转" id="scene" width="820" height="620" aria-label="可拖动旋转的三维线框作品，初始为三叶结">三叶结由一根首尾相连的管线绕成。</canvas>
-      <span class="axis" aria-hidden="true">+Y</span>
-    </div>
-    <figcaption><div><small>FORM</small><strong id="shape" aria-live="polite">三叶结</strong></div>
-      <div class="controls" hidden><button id="next" type="button">切换形态</button><button id="motion" type="button">暂停动画</button></div>
-    </figcaption>
-  </figure>
-</div></section>
+  <div class="shell ending" id="ending" aria-hidden="true">
+    <p>即使错过了落日余晖，<br>记得抬头，<br><em>还有漫天星辰。</em></p>
+  </div>
+  <div class="shell transport" hidden>
+    <button id="play" class="play" aria-label="播放短片"><i aria-hidden="true"></i></button>
+    <span class="time" id="time">00:00</span>
+    <input id="seek" type="range" min="0" max="48" step="0.05" value="0" aria-label="播放进度" aria-valuetext="0 秒">
+    <span class="time">00:48</span>
+  </div>
+</section>
+<nav class="shell chapters" aria-label="选择分镜" hidden>
+  <button data-start="0" aria-current="step"><small>00:00</small><strong>末班渡船</strong></button>
+  <button data-start="12"><small>00:12</small><strong>迟到的黄昏</strong></button>
+  <button data-start="23"><small>00:23</small><strong>一张返程票</strong></button>
+  <button data-start="35"><small>00:35</small><strong>沿途成星</strong></button>
+</nav>
+<noscript><p class="shell fallback">即使错过了落日余晖，记得抬头，还有漫天星辰。</p></noscript>
 </main>
-<footer><div class="shell"><span>StarryX</span><a href="/journal/">旧文归档</a></div></footer>
+<footer class="shell"><span>StarryX</span><a href="/journal/">旧文归档</a></footer>
 </body></html>
