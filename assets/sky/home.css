@@ -1,0 +1,127 @@
+:root {
+  color-scheme: dark;
+  --white: #fff9eb;
+  --honey: #ffdc8f;
+  --midnight: #101942;
+  --mono: "SFMono-Regular", Menlo, Consolas, monospace;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+.screen-reader { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+body { margin: 0; color: var(--white); background: #081444; line-height: 1.6 }
+a { color: inherit; text-decoration: none }
+button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer }
+button:disabled { opacity: .5; cursor: default }
+button:focus-visible, a:focus-visible { outline: 3px solid #ffe4a9; outline-offset: 6px }
+canvas { image-rendering: pixelated; display: block }
+.landscape, #sky, .landscape::after { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none }
+.landscape img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 77% 68% }
+.landscape::after {
+  content: "";
+  background: linear-gradient(0deg, #040d2ec9, transparent 15%),
+              radial-gradient(ellipse 57% 49% at 17% 45%, #060f4473, transparent),
+              linear-gradient(180deg, #0a0a302e, transparent 25%);
+}
+.page {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: max(24px,env(safe-area-inset-top)) 5.5vw max(25px,env(safe-area-inset-bottom));
+}
+header, footer, .tools, .brand, .actions, .actions button, .hello, .observatory {
+  display: flex;
+  align-items: center;
+}
+header, footer { justify-content: space-between; gap: 18px }
+.brand { gap: 12px; font: 700 1.22rem var(--mono); letter-spacing: -.06em }
+.brand canvas { width: 43px; height: auto }
+.tools { gap: 20px }
+time { font: 500 .94rem var(--mono); font-variant-numeric: tabular-nums; letter-spacing: .06em }
+#motion { display: grid; place-items: center; border: 1px solid #efe8ff63; width: 40px; height: 40px; border-radius: 50%; background: #0916424d }
+#motion:hover, .close:hover { background: #fbf3ff24 }
+#motion canvas { width: 14px; height: 14px }
+main { align-self: center; margin: 0 0 clamp(60px,13vh,155px) 4vw; width: fit-content }
+.hello { gap: 12px; margin: 0; letter-spacing: .12em; font-size: clamp(1rem,1.5vw,1.4rem); font-weight: 550 }
+.hello span { color: var(--honey); font: bold 1.24em var(--mono); letter-spacing: -.05em }
+h1 { font: 800 clamp(4rem,10vw,10rem)/1 Arial,sans-serif; margin: .18em 0 .12em; letter-spacing: -.06em }
+h1 canvas { width: min(44vw,705px); height: auto; filter: drop-shadow(0 6px 0 #0713479c) }
+.intro { margin: 0; letter-spacing: .045em; font-size: clamp(1rem,1.4vw,1.33rem); text-shadow: 0 1px 9px #080c39 }
+.actions { gap: 17px; margin-top: clamp(24px,3.7vh,44px) }
+.actions button {
+  min-height: 49px;
+  justify-content: center;
+  gap: 11px;
+  padding: 10px 23px;
+  background: #131d52b8;
+  border: 2px solid #fff3dcce;
+  border-radius: 7px;
+  box-shadow: 0 4px #0b153e94;
+  font-weight: 600;
+  letter-spacing: .04em;
+  transition: transform .16s, background .16s;
+}
+.actions button.primary { color: #1d2344; background: var(--honey); border-color: var(--honey); box-shadow: 0 4px #af7453 }
+.actions canvas { width: 20px; height: 20px }
+.actions button:not(:disabled):hover { transform: translateY(-3px); background: #26367d }
+.actions button.primary:hover { background: #ffebbb }
+.actions button:not(:disabled):active { transform: translateY(2px) }
+footer { align-self: end; color: #f1effd; text-shadow: 0 1px 5px #010420; font-size: .9rem; letter-spacing: .06em }
+footer p { margin: 0 }
+footer a { white-space: nowrap; border-bottom: 1px solid #ffffff66; padding-block: 4px }
+footer a:hover { color: var(--honey) }
+dialog {
+  position: fixed;
+  background: #101d48;
+  color: var(--white);
+  border: 1px solid #adb4de85;
+  width: min(90vw,490px);
+  padding: clamp(24px,4vw,40px);
+  border-radius: 14px;
+  box-shadow: 0 20px 80px #0006;
+}
+dialog::backdrop { background: #0307229e; backdrop-filter: blur(7px) }
+dialog .portrait { width: 56px }
+dialog h2 { margin: 12px 0 16px; font-size: 1.9rem }
+dialog p { color: #e1e5fb; line-height: 1.85; margin: 12px 0 0 }
+.close { position: absolute; right: 15px; top: 15px; height: 40px; width: 40px; border-radius: 50%; font-size: 1.45rem }
+body.exploring #sky { pointer-events: auto; cursor: crosshair; touch-action: manipulation }
+.observatory { position: fixed; inset: auto 0 max(5vh,env(safe-area-inset-bottom)); flex-direction: column; pointer-events: none }
+.observatory .actions { pointer-events: auto; margin: 12px 0 0 }
+.observatory p { margin: 0; text-shadow: 0 1px 6px #030722,0 0 14px #030722 }
+@media (max-aspect-ratio: 4/5) {
+  .landscape img { object-position: 65% 91% }
+  .page { padding-inline: 6vw }
+  main { margin: 0; align-self: start; padding-top: clamp(40px,12svh,150px) }
+  h1 canvas { width: min(77vw,530px) }
+  .hello { font-size: 1rem }
+  .intro { letter-spacing: .01em; font-size: 1rem }
+  footer p span { display: block }
+  footer { font-size: .82rem; letter-spacing: .025em }
+  .landscape::after { background: linear-gradient(0deg,#040c2ed9,transparent 17%,transparent 60%,#08113d33) }
+}
+@media (max-width: 600px) {
+  .page { padding-top: max(16px,env(safe-area-inset-top)); padding-bottom: max(18px,env(safe-area-inset-bottom)) }
+  .brand { font-size: 1rem; gap: 8px }
+  .brand canvas { width: 35px }
+  .tools { gap: 12px }
+  time { font-size: .81rem }
+  .actions { gap: 13px }
+  .actions button { padding: 9px 16px; min-height: 45px; font-size: .94rem; gap: 9px }
+  .actions canvas { width: 17px; height: 17px }
+  .intro { text-wrap: balance }
+  h1 { margin-block: 18px }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  .page { padding-block: 12px }
+  main { margin-block: 10px 25px }
+  h1 canvas { width: min(40vw,51vh) }
+  .actions { margin-top: 14px }
+  .actions button { min-height: 40px; padding-block: 6px }
+  footer { font-size: .8rem }
+}
+@media (prefers-reduced-motion: reduce) {
+  .actions button { transition: none }
+}
