@@ -181,7 +181,9 @@ function tick(now) {
 function syncMotion() {
   cancelAnimationFrame(animation);
   last = 0;
-  motion.setAttribute('aria-label', running ? '暂停动效' : '开启动效');
+  const pause = inChinese() ? '暂停动效' : 'Pause motion';
+  const resume = inChinese() ? '开启动效' : 'Resume motion';
+  motion.setAttribute('aria-label', running ? pause : resume);
   motion.title = motion.getAttribute('aria-label');
   drawIcon(motion.querySelector('canvas'), running ? 'pause' : 'play');
   if (running && !document.hidden && !bio.open) animation = requestAnimationFrame(tick);
@@ -193,10 +195,20 @@ function resize() {
   draw();
 }
 
+function updateGuide() {
+  if (!points.length) {
+    guide.textContent = inChinese() ? '轻点夜空，连成自己的星座' : 'Tap the sky to draw a constellation';
+  } else if (points.length === 1) {
+    guide.textContent = inChinese() ? '再点一处，连起两颗星' : 'Tap again to connect two stars';
+  } else {
+    guide.textContent = inChinese() ? '已点亮 ' + points.length + ' 颗星' : points.length + ' stars connected';
+  }
+}
+
 function resetStars() {
   points.length = 0;
   clear.disabled = true;
-  guide.textContent = '轻点夜空，连成自己的星座';
+  updateGuide();
   draw();
 }
 
@@ -212,7 +224,7 @@ function setExploring(active) {
 function addPoint(x, y) {
   points.push({x, y});
   clear.disabled = false;
-  guide.textContent = points.length === 1 ? '再点一处，连起两颗星' : '已点亮 ' + points.length + ' 颗星';
+  updateGuide();
   draw();
 }
 sky.addEventListener('click', event => {
@@ -239,7 +251,7 @@ document.addEventListener('keydown', event => {
   if (event.key === 'ArrowLeft') cursor.x = clamp(cursor.x - step);
   if (event.key === 'ArrowUp') cursor.y = clamp(cursor.y - step);
   if (event.key === 'ArrowDown') cursor.y = clamp(cursor.y + step);
-  guide.textContent = '方向键移动，空格点亮星星';
+  guide.textContent = inChinese() ? '方向键移动，空格点亮星星' : 'Move with arrow keys. Press Space to add a star.';
   draw();
 });
 about.addEventListener('click', () => {
@@ -264,8 +276,13 @@ reduced.addEventListener('change', () => {
 document.addEventListener('visibilitychange', syncMotion);
 window.addEventListener('resize', resize);
 
+document.addEventListener('languageupdated', () => {
+  syncMotion();
+  updateGuide();
+});
+updateGuide();
 const clock = document.querySelector('#clock');
-const localTime = new Intl.DateTimeFormat('zh-CN', {
+const localTime = new Intl.DateTimeFormat('en-GB', {
   hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23'
 });
 function showTime() {

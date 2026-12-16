@@ -1,16 +1,17 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#081345">
-  <title>StarryX · 移动端开发者</title>
-  <meta name="description" content="你好，我是 StarryX。写 Android 和 iOS，也喜欢用代码画一片可以互动的星空。">
+  <title data-zh="StarryX · 移动端开发者">StarryX · Mobile Developer</title>
+  <meta name="description" content="I’m StarryX, a mobile developer building for Android and iOS. Come draw a constellation by the lake." data-zh-content="你好，我是 StarryX。写 Android 和 iOS，也喜欢用代码画一片可以互动的星空。">
   <link rel="canonical" href="https://starryx.cn/">
-  <meta property="og:title" content="StarryX · 移动端开发者">
+  <meta property="og:title" content="StarryX · Mobile Developer">
   <meta property="og:image" content="https://starryx.cn/assets/sky/lake.webp">
-  <link rel="stylesheet" href="/assets/sky/home.css">
-  <script defer src="/assets/sky/home.js"></script>
+  <link rel="stylesheet" href="/assets/sky/home.css?v=2">
+  <script defer src="/assets/language.js"></script>
+  <script defer src="/assets/sky/home.js?v=2"></script>
 </head>
 <body>
   <picture class="landscape">
@@ -20,46 +21,47 @@
   <canvas id="sky" aria-hidden="true"></canvas>
   <div class="page">
     <header>
-      <a href="/" class="brand" aria-label="StarryX 首页">
+      <a href="/" class="brand" aria-label="StarryX home" data-zh-aria-label="StarryX 首页">
         <canvas data-icon="planet" aria-hidden="true"></canvas>starryx.cn
       </a>
       <div class="tools" hidden>
-        <time id="clock" aria-label="本地时间"></time>
-        <button id="motion" type="button" aria-label="暂停动效">
+        <time id="clock" aria-label="Local time" data-zh-aria-label="本地时间"></time>
+        <button id="language" hidden>中文</button>
+        <button id="motion" type="button" aria-label="Pause motion">
           <canvas data-icon="pause" aria-hidden="true"></canvas>
         </button>
       </div>
     </header>
     <main>
-      <p class="hello"><span aria-hidden="true">&gt;_</span> 你好，我是</p>
+      <p class="hello"><span aria-hidden="true">&gt;_</span> <span data-zh="你好，我是">Hi, I’m</span></p>
       <h1>StarryX</h1>
-      <p class="intro">一名移动端开发者，<wbr>也是星空下的过客。</p>
+      <p class="intro" data-zh="一名移动端开发者，也是星空下的过客。">Mobile developer. Stargazer after hours.</p>
       <div class="actions" hidden>
-        <button class="primary" id="about" aria-haspopup="dialog"><canvas data-icon="person" aria-hidden="true"></canvas>关于我</button>
-        <button id="explore"><canvas data-icon="stars" aria-hidden="true"></canvas>看星星</button>
+        <button class="primary" id="about" aria-haspopup="dialog"><canvas data-icon="person" aria-hidden="true"></canvas><span data-zh="关于我">About me</span></button>
+        <button id="explore"><canvas data-icon="stars" aria-hidden="true"></canvas><span data-zh="看星星">Stargaze</span></button>
       </div>
     </main>
     <footer>
-      <p>即使错过了落日余晖，<span>记得抬头，还有漫天星辰。</span></p>
-      <a href="/journal/">旧文归档</a>
+      <p><span data-zh="即使错过了落日余晖，">If you missed the sunset, look up. </span><span data-zh="记得抬头，还有漫天星辰。">You’re just in time for the stars.</span></p>
+      <a href="/journal/"><span data-zh="旧文归档">Archive</span></a>
     </footer>
   </div>
   <div class="observatory" hidden>
-    <p id="guide">轻点夜空，连成自己的星座</p>
+    <p id="guide" aria-live="polite">Tap the sky to draw a constellation</p>
     <div class="actions">
-      <button id="clear" disabled>清除连线</button>
-      <button class="primary" id="back">返回主页</button>
+      <button id="clear" disabled><span data-zh="清除连线">Clear stars</span></button>
+      <button class="primary" id="back"><span data-zh="返回主页">Back home</span></button>
     </div>
   </div>
   <dialog id="bio" aria-labelledby="bio-heading">
     <form method="dialog">
-      <button aria-label="关闭" class="close">×</button>
+      <button aria-label="Close" data-zh-aria-label="关闭" class="close">×</button>
     </form>
     <canvas data-icon="planet" class="portrait" aria-hidden="true"></canvas>
-    <h2 id="bio-heading">关于 StarryX</h2>
-    <p>2015 年，我在这里写下了第一批算法题解。那时琢磨的是，怎样用几行代码，找到两座城之间最短的路。</p>
-    <p>后来写 Android 和 iOS，我开始留意指尖下的小事。比如手指滑到一半又松开，屏幕上的那一页，怎么退回去才自然？</p>
-    <p>到了这片湖边，我倒想绕点远路。点开「看星星」，你也可以给夜空画一条自己的路线。</p>
+    <h2 id="bio-heading"><span data-zh="关于 StarryX">About StarryX</span></h2>
+    <p data-zh="2015 年，我在这里写下了第一批算法题解。那时琢磨的是，怎样用几行代码，找到两座城之间最短的路。">I started posting algorithm notes here in 2015. Back then, I wanted to find the shortest path between two towns in a few lines of code.</p>
+    <p data-zh="后来写 Android 和 iOS，我开始留意指尖下的小事。比如手指滑到一半又松开，屏幕上的那一页，怎么退回去才自然？">Building Android and iOS apps got me curious about smaller distances. When you stop halfway through a swipe, how should the page settle back into place?</p>
+    <p data-zh="到了这片湖边，我倒想绕点远路。点开「看星星」，你也可以给夜空画一条自己的路线。">Here by the lake, I like taking the long way home. Choose Stargaze to trace your own route across the sky.</p>
   </dialog>
 </body>
 </html>

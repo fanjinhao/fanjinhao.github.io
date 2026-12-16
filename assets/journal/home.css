@@ -62,3 +62,5 @@ footer .shell { flex-wrap: wrap }
   .year-group a span { display: none }
   .search { flex-basis: 100% }
 }
+#language { color: var(--text); background: transparent; padding: 8px 4px; min-width: 40px }
+#language:hover { color: var(--lime) }

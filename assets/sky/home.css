@@ -45,7 +45,7 @@ time { font: 500 .94rem var(--mono); font-variant-numeric: tabular-nums; letter-
 #motion canvas { width: 14px; height: 14px }
 main { align-self: center; margin: 0 0 clamp(60px,13vh,155px) 4vw; width: fit-content }
 .hello { gap: 12px; margin: 0; letter-spacing: .12em; font-size: clamp(1rem,1.5vw,1.4rem); font-weight: 550 }
-.hello span { color: var(--honey); font: bold 1.24em var(--mono); letter-spacing: -.05em }
+.hello span:first-child { color: var(--honey); font: bold 1.24em var(--mono); letter-spacing: -.05em }
 h1 { font: 800 clamp(4rem,10vw,10rem)/1 Arial,sans-serif; margin: .18em 0 .12em; letter-spacing: -.06em }
 h1 canvas { width: min(44vw,705px); height: auto; filter: drop-shadow(0 6px 0 #0713479c) }
 .intro { margin: 0; letter-spacing: .045em; font-size: clamp(1rem,1.4vw,1.33rem); text-shadow: 0 1px 9px #080c39 }
@@ -98,7 +98,7 @@ body.exploring #sky { pointer-events: auto; cursor: crosshair; touch-action: man
   h1 canvas { width: min(77vw,530px) }
   .hello { font-size: 1rem }
   .intro { letter-spacing: .01em; font-size: 1rem }
-  footer p span { display: block }
+  footer p span + span { display: block }
   footer { font-size: .82rem; letter-spacing: .025em }
   .landscape::after { background: linear-gradient(0deg,#040c2ed9,transparent 17%,transparent 60%,#08113d33) }
 }
@@ -124,4 +124,24 @@ body.exploring #sky { pointer-events: auto; cursor: crosshair; touch-action: man
 }
 @media (prefers-reduced-motion: reduce) {
   .actions button { transition: none }
+}
+
+#language { min-height: 40px; min-width: 36px; font-weight: 550; font-size: .92rem }
+#language:hover { color: var(--honey) }
+html:lang(en) .hello { letter-spacing: .01em }
+html:lang(en) .intro, html:lang(en) .actions button, html:lang(en) footer { letter-spacing: 0 }
+.observatory p { text-align: center; padding-inline: 12px }
+@media (max-width: 490px) {
+  .tools { gap: 8px }
+  html:lang(en) footer p { text-wrap: balance }
+  .actions button { padding-inline: 13px; gap: 7px }
+}
+@media (max-width: 365px) {
+  .actions button { padding-inline: 9px }
+  .brand { gap: 4px; font-size: .9rem }
+  .brand canvas { width: 25px }
+  .tools { gap: 5px }
+  .actions { gap: 8px }
+  time { font-size: .72rem }
+  #motion { width: 35px; height: 35px }
 }
